@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MZ Studio | Experiências Digitais</title>
+  <style>
+    /* --------------------------------------------------
+       VARIÁVEIS DE DESIGN (TEMA DARK & PURPLE)
+    -------------------------------------------------- */
+    :root {
+      --bg-dark: #08070b;           /* Preto profundo com toque violeta */
+      --card-bg: #120f1a;           /* Cartão escuro elegante */
+      --card-border: #231b36;       /* Borda sutil arroxeada */
+      
+      --purple-primary: #8b5cf6;    /* Roxo vivo moderno */
+      --purple-glow: #a78bfa;       /* Roxo claro para destaques */
+      --purple-muted: #2d1f47;      /* Roxo escuro para fundos */
+      
+      --text-white: #ffffff;        /* Detalhes em branco puro */
+      --text-body: #e2e8f0;         /* Branco levemente suavizado */
+      --text-muted: #94a3b8;        /* Cinza claro */
+      
+      --glow-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --------------------------------------------------
+       NAVEGAÇÃO
+    -------------------------------------------------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(8, 7, 11, 0.75);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-white);
+    }
+
+    .logo span {
+      color: var(--purple-primary);
+      text-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-white);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    /* --------------------------------------------------
+       HERO SECTION
+    -------------------------------------------------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 8%;
+      position: relative;
+      background: 
+        radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(45, 31, 71, 0.25) 0%, transparent 40%);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--text-white);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      max-width: 850px;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, #ffffff 0%, var(--purple-glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 2.8rem;
+      font-weight: 400;
+    }
+
+    /* Botão Principal */
+    .btn {
+      background: linear-gradient(135deg, var(--purple-primary) 0%, #6d28d9 100%);
+      color: var(--text-white);
+      padding: 0.9rem 2.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--glow-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.5);
+      background: linear-gradient(135deg, #9333ea 0%, var(--purple-primary) 100%);
+    }
+
+    /* --------------------------------------------------
+       SEÇÃO DE SERVIÇOS
+    -------------------------------------------------- */
+    .section {
+      padding: 7rem 8%;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .section-title span {
+      color: var(--purple-primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple-primary);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.15);
+    }
+
+    .card:hover::before {
+      background: linear-gradient(90deg, transparent, var(--purple-glow), transparent);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      color: var(--purple-glow);
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-white);
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* --------------------------------------------------
+       SEÇÃO CONTATO (Informações de Atendimento)
+    -------------------------------------------------- */
+    .contact-section {
+      background: var(--card-bg);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 280px;
+    }
+
+    .contact-card h4 {
+      color: var(--purple-glow);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-card p {
+      color: var(--text-white);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* --------------------------------------------------
+       MODAL / TELA DE FORMULÁRIO ("Iniciar Projeto")
+    -------------------------------------------------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(8, 7, 11, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 2.5rem;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 550px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(139, 92, 246, 0.2);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      font-size: 1.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+      color: var(--text-white);
+    }
+
+    .modal-card h3 {
+      font-size: 1.8rem;
+      color: var(--text-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 1.4rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text-white);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-white);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--purple-primary);
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* --------------------------------------------------
+       POP-UP DE AGRADECIMENTO
+    -------------------------------------------------- */
+    .thank-you-card {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .check-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 2px solid var(--purple-primary);
+      color: var(--purple-glow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 1.5rem auto;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .thank-you-card h3 {
+      font-size: 2rem;
+      color: var(--text-white);
+      margin-bottom: 0.8rem;
+    }
+
+    .thank-you-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    /* --------------------------------------------------
+       RODAPÉ
+    -------------------------------------------------- */
+    footer {
+      text-align: center;
+      padding: 3rem 8%;
+      background-color: #050407;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--text-white);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      nav { display: none; }
+      .section { padding: 4rem 6%; }
+      .contact-cards { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <header>
+    <div class="logo">MZ <span>Studio</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-tag">Design & Tecnologia</div>
+    <h1>Transformando ideias em <span class="highlight">experiências digitais.</span></h1>
+    <p>Desenvolvimento web, design de interface e soluções sob medida para destacar sua marca com elegância e performance.</p>
+    <button class="btn" onclick="openModal()">Iniciar um Projeto</button>
+  </section>
+
+  <!-- Seção de Serviços -->
+  <section class="section" id="servicos">
+    <h2 class="section-title">O que <span>fazemos</span></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">01.</div>
+        <h3>Web Design & UI/UX</h3>
+        <p>Interfaces intuitivas, estéticas e focadas em proporcionar a melhor jornada para o usuário final.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02.</div>
+        <h3>Desenvolvimento Front-end</h3>
+        <p>Aplicações e sites ultrarrápidos, responsivos e otimizados com os padrões mais modernos do mercado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03.</div>
+        <h3>Branding Digital</h3>
+        <p>Construção de identidades visuais fortes e marcantes para consolidar sua presença online.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Contato -->
+  <section class="section contact-section" id="contato">
+    <h2 class="section-title">Fale <span>Conosco</span></h2>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <h4>WhatsApp</h4>
+        <p>(xx) xxxxx-xxxx</p>
+      </div>
+      <div class="contact-card">
+        <h4>E-mail / Gmail</h4>
+        <p>MZstudio@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL / FORMULÁRIO "INICIAR PROJETO" -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-card">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3>Iniciar Projeto</h3>
+      <p>Preencha os dados abaixo e nossa equipe entrará em contato em breve.</p>
+
+      <form id="projectForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" placeholder="Digite seu nome completo" required />
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Número de Telefone (WhatsApp)</label>
+          <input type="tel" id="telefone" placeholder="(xx) xxxxx-xxxx" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail ou Gmail</label>
+          <input type="email" id="email" placeholder="seuemail@exemplo.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pedido">Descreva o que deseja no seu projeto</label>
+          <textarea id="pedido" placeholder="Conte-nos em detalhes sobre sua ideia, tipo de site, funcionalidades necessárias..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Enviar Pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- POP-UP DE AGRADECIMENTO -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal-card thank-you-card">
+      <div class="check-icon">&#10003;</div>
+      <h3>Muito Obrigado!</h3>
+      <p>Suas informações foram registradas com sucesso.<br>Nossa equipe da <strong>MZ Studio</strong> entrará em contato o mais breve possível para dar vida ao seu projeto!</p>
+      <button class="btn" onclick="closeThankYouModal()">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2026 <span>MZ Studio</span>. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Scripts JavaScript -->
+  <script>
+    // Abertura e fechamento do formulário
+    function openModal() {
+      document.getElementById('projectModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('active');
+    }
+
+    // Abertura e fechamento do pop-up de agradecimento
+    function openThankYouModal() {
+      document.getElementById('thankYouModal').classList.add('active');
+    }
+
+    function closeThankYouModal() {
+      document.getElementById('thankYouModal').classList.remove('active');
+    }
+
+    // Envio do formulário
+    function handleSubmit(e) {
+      e.preventDefault(); // Impede o recarregamento da página
+      
+      // Fecha o formulário
+      closeModal();
+      
+      // Reseta os campos do formulário
+      document.getElementById('projectForm').reset();
+
+      // Abre o pop-up de agradecimento
+      openThankYouModal();
+    }
+
+    // Fecha os modais ao clicar fora da caixa do modal
+    window.onclick = function(event) {
+      const projectModal = document.getElementById('projectModal');
+      const thankYouModal = document.getElementById('thankYouModal');
+      
+      if (event.target === projectModal) {
+        closeModal();
+      }
+      if (event.target === thankYouModal) {
+        closeThankYouModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
