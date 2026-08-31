@@ -3,608 +3,701 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MZ Studio | Experiências Digitais</title>
+  <meta name="description" content="MZ Studio — Estúdio de Engenharia Digital, Design Editorial e Interfaces de Alta Performance.">
+  <meta name="theme-color" content="#0b0d0e">
+
+  <title>MZ Studio — Design Editorial & Engenharia Digital</title>
+
+  <!-- Tipografia de Alto Padrão (Fontshare CDN) -->
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
   <style>
-    /* --------------------------------------------------
-       VARIÁVEIS DE DESIGN (TEMA DARK & PURPLE)
-    -------------------------------------------------- */
+    /* ==================================================
+       SISTEMA DE DESIGN: SOFISTICADO COM BRILHO AMBIENTAL
+    ================================================== */
     :root {
-      --bg-dark: #08070b;           /* Preto profundo com toque violeta */
-      --card-bg: #120f1a;           /* Cartão escuro elegante */
-      --card-border: #231b36;       /* Borda sutil arroxeada */
+      --bg-base: #0b0d0e;
+      --bg-surface: rgba(18, 21, 24, 0.7);
+      --bg-surface-hover: rgba(25, 29, 34, 0.85);
       
-      --purple-primary: #8b5cf6;    /* Roxo vivo moderno */
-      --purple-glow: #a78bfa;       /* Roxo claro para destaques */
-      --purple-muted: #2d1f47;      /* Roxo escuro para fundos */
+      --accent-primary: #10b981;  /* Esmeralda Vivo */
+      --accent-glow: #34d399;     /* Brilho Neon Mint */
+      --accent-mint: #a7f3d0;     /* Menta Pastel */
       
-      --text-white: #ffffff;        /* Detalhes em branco puro */
-      --text-body: #e2e8f0;         /* Branco levemente suavizado */
-      --text-muted: #94a3b8;        /* Cinza claro */
+      --text-main: #f4f5f6;      /* Branco Alabastro */
+      --text-secondary: #9ca3af; /* Cinza Mineral */
+      --text-muted: #525866;     /* Grafite Suave */
       
-      --glow-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(16, 185, 129, 0.3);
+      
+      --font-display: 'Cabinet Grotesk', -apple-system, sans-serif;
+      --font-body: 'Satoshi', -apple-system, sans-serif;
+
+      --glow-light: 0 0 20px rgba(16, 185, 129, 0.25);
+      --glow-intense: 0 0 35px rgba(52, 211, 153, 0.45);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-base);
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-body);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
       line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* LUZES AMBIENTAIS DE FUNDO (AMBIENT GLOW) */
+    .glow-orb-1 {
+      position: absolute;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(11, 13, 14, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* --------------------------------------------------
-       NAVEGAÇÃO
-    -------------------------------------------------- */
+    .glow-orb-2 {
+      position: absolute;
+      top: 55%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, rgba(11, 13, 14, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Textura de Granulado Orgânico */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ==================================================
+       CABEÇALHO
+    ================================================== */
     header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.2rem 8%;
-      position: fixed;
-      width: 100%;
-      top: 0;
-      background: rgba(8, 7, 11, 0.75);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(11, 13, 14, 0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .logo {
-      font-size: 1.6rem;
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--text-white);
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .logo span {
-      color: var(--purple-primary);
-      text-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-glow);
+      border-radius: 50%;
+      box-shadow: var(--glow-light);
     }
 
     nav ul {
       display: flex;
-      gap: 2.2rem;
+      gap: 2.5rem;
       list-style: none;
     }
 
     nav a {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
     }
 
     nav a:hover {
-      color: var(--text-white);
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      color: var(--text-main);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
     }
 
-    /* --------------------------------------------------
-       HERO SECTION
-    -------------------------------------------------- */
+    .availability-tag {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.05);
+      padding: 6px 14px;
+      border-radius: 100px;
+      box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.1);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-glow);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ==================================================
+       HERO
+    ================================================== */
     .hero {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 180px 6% 100px 6%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 4rem;
       align-items: center;
-      text-align: center;
-      padding: 0 8%;
       position: relative;
-      background: 
-        radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.18) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(45, 31, 71, 0.25) 0%, transparent 40%);
+      z-index: 1;
     }
 
-    .hero-tag {
-      display: inline-block;
-      padding: 0.4rem 1rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 50px;
+    .hero-meta {
       font-size: 0.85rem;
-      color: var(--text-white);
-      letter-spacing: 1px;
       text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-glow);
       margin-bottom: 1.5rem;
+      font-weight: 700;
+      text-shadow: var(--glow-light);
     }
 
     .hero h1 {
-      font-size: 3.8rem;
-      max-width: 850px;
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 4.8rem);
       font-weight: 800;
-      color: var(--text-white);
-      letter-spacing: -1px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
     }
 
-    .hero h1 .highlight {
-      background: linear-gradient(135deg, #ffffff 0%, var(--purple-glow) 100%);
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-mint) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      font-weight: 700;
     }
 
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin-bottom: 2.8rem;
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 3rem;
       font-weight: 400;
     }
 
-    /* Botão Principal */
-    .btn {
-      background: linear-gradient(135deg, var(--purple-primary) 0%, #6d28d9 100%);
-      color: var(--text-white);
-      padding: 0.9rem 2.4rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: var(--glow-shadow);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: inline-block;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 35px rgba(139, 92, 246, 0.5);
-      background: linear-gradient(135deg, #9333ea 0%, var(--purple-primary) 100%);
-    }
-
-    /* --------------------------------------------------
-       SEÇÃO DE SERVIÇOS
-    -------------------------------------------------- */
-    .section {
-      padding: 7rem 8%;
-    }
-
-    .section-title {
-      font-size: 2.2rem;
-      margin-bottom: 3.5rem;
-      text-align: center;
-      color: var(--text-white);
+    .btn-human {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-mint) 100%);
+      color: #051b11;
+      padding: 1.1rem 2.4rem;
+      border-radius: 6px;
       font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.25);
     }
 
-    .section-title span {
-      color: var(--purple-primary);
+    .btn-human:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glow-intense);
+      background: linear-gradient(135deg, var(--accent-mint) 0%, var(--accent-glow) 100%);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 2rem;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      padding: 2.5rem 2rem;
-      border-radius: 16px;
-      border: 1px solid var(--card-border);
+    .atelier-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      padding: 2.5rem;
+      border-radius: 12px;
       position: relative;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
-    .card::before {
+    .atelier-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: all 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--purple-primary);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.15);
-    }
-
-    .card:hover::before {
-      background: linear-gradient(90deg, transparent, var(--purple-glow), transparent);
-    }
-
-    .card-icon {
-      font-size: 1.5rem;
-      color: var(--purple-glow);
-      margin-bottom: 1.2rem;
-      display: inline-block;
-      font-weight: 700;
-    }
-
-    .card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.8rem;
-      color: var(--text-white);
-      font-weight: 600;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* --------------------------------------------------
-       SEÇÃO CONTATO (Informações de Atendimento)
-    -------------------------------------------------- */
-    .contact-section {
-      background: var(--card-bg);
-      border-top: 1px solid var(--card-border);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .contact-cards {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    .contact-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--card-border);
-      padding: 2rem 3rem;
+      inset: 0;
       border-radius: 12px;
-      text-align: center;
-      min-width: 280px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(16,185,129,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
-    .contact-card h4 {
-      color: var(--purple-glow);
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    .atelier-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6), var(--glow-light);
     }
 
-    .contact-card p {
-      color: var(--text-white);
+    .atelier-card h3 {
+      font-family: var(--font-display);
       font-size: 1.2rem;
-      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
     }
 
-    /* --------------------------------------------------
-       MODAL / TELA DE FORMULÁRIO ("Iniciar Projeto")
-    -------------------------------------------------- */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(8, 7, 11, 0.85);
-      backdrop-filter: blur(10px);
+    .atelier-list {
+      list-style: none;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-      padding: 1.5rem;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 2.5rem;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 550px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(139, 92, 246, 0.2);
-      position: relative;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 1.2rem;
-      right: 1.5rem;
-      font-size: 1.8rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .close-btn:hover {
-      color: var(--text-white);
-    }
-
-    .modal-card h3 {
-      font-size: 1.8rem;
-      color: var(--text-white);
-      margin-bottom: 0.5rem;
-    }
-
-    .modal-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-    }
-
-    /* Form Fields */
-    .form-group {
-      margin-bottom: 1.4rem;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      color: var(--text-white);
+      flex-direction: column;
+      gap: 1.2rem;
       font-size: 0.9rem;
-      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .atelier-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.8rem;
+    }
+
+    .atelier-list span {
+      color: var(--text-main);
       font-weight: 500;
     }
 
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      color: var(--text-white);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
+    /* ==================================================
+       MANIFESTO
+    ================================================== */
+    .section-manifesto {
+      padding: 120px 6%;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 1;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--purple-primary);
-      box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      max-width: 950px;
+      color: var(--text-main);
     }
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 110px;
+    .manifesto-quote span {
+      color: var(--text-muted);
     }
 
-    /* --------------------------------------------------
-       POP-UP DE AGRADECIMENTO
-    -------------------------------------------------- */
-    .thank-you-card {
-      text-align: center;
-      padding: 3rem 2rem;
+    .manifesto-quote mark {
+      background: none;
+      color: var(--accent-mint);
+      text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
     }
 
-    .check-icon {
-      width: 70px;
-      height: 70px;
-      background: rgba(139, 92, 246, 0.15);
-      border: 2px solid var(--purple-primary);
-      color: var(--purple-glow);
+    /* ==================================================
+       FLUXO CONTÍNUO (LINHA DO TEMPO EDITORIAL)
+    ================================================== */
+    .section-flow {
+      padding: 120px 6%;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-intro {
+      margin-bottom: 4rem;
+      max-width: 600px;
+    }
+
+    .flow-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      letter-spacing: -0.02em;
+      margin-top: 0.5rem;
+    }
+
+    .flow-container {
+      position: relative;
+      padding-left: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Linha Guiada de Conexão Contínua */
+    .flow-container::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-glow) 0%, rgba(16, 185, 129, 0.1) 100%);
+      box-shadow: var(--glow-light);
+    }
+
+    .flow-step {
+      position: relative;
+      padding-left: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    /* Nó / Ponto Luminoso no Fluxo */
+    .flow-step::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--accent-glow);
+      box-shadow: var(--glow-light);
+      transform: translateX(-50%);
+      transition: all 0.3s ease;
+    }
+
+    .flow-step:hover::before {
+      background: var(--accent-glow);
+      box-shadow: var(--glow-intense);
+      transform: translateX(-50%) scale(1.3);
+    }
+
+    .flow-meta {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      margin: 0 auto 1.5rem auto;
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+      gap: 1rem;
+      margin-bottom: 0.6rem;
     }
 
-    .thank-you-card h3 {
-      font-size: 2rem;
-      color: var(--text-white);
+    .flow-number {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent-glow);
+      letter-spacing: 0.05em;
+    }
+
+    .flow-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .flow-step p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 650px;
+      margin-top: 0.5rem;
+    }
+
+    /* ==================================================
+       FORMULÁRIO DE CONTATO
+    ================================================== */
+    .section-contact {
+      padding: 120px 6%;
+      background-color: rgba(18, 21, 24, 0.4);
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      padding: 3.5rem 3rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .contact-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .contact-header h2 {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
       margin-bottom: 0.8rem;
     }
 
-    .thank-you-card p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-      line-height: 1.5;
+    .form-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
 
-    /* --------------------------------------------------
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .field-group label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      background: rgba(11, 13, 14, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: var(--accent-glow);
+      box-shadow: var(--glow-light);
+      background: rgba(11, 13, 14, 0.9);
+    }
+
+    .field-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ==================================================
        RODAPÉ
-    -------------------------------------------------- */
+    ================================================== */
     footer {
-      text-align: center;
-      padding: 3rem 8%;
-      background-color: #050407;
+      padding: 4rem 6%;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
     }
 
-    footer span {
-      color: var(--text-white);
-    }
-
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      nav { display: none; }
-      .section { padding: 4rem 6%; }
-      .contact-cards { flex-direction: column; }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 140px;
+      }
+      
+      nav ul { display: none; }
+      .contact-wrapper { padding: 2rem 1.5rem; }
+      .flow-container { padding-left: 1.2rem; }
+      .flow-step { padding-left: 1.2rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navegação -->
+  <!-- LUZES DE FUNDO AMBIENTAIS -->
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- CABEÇALHO -->
   <header>
-    <div class="logo">MZ <span>Studio</span></div>
+    <a href="#" class="brand">
+      <div class="brand-mark"></div>
+      MZ STUDIO
+    </a>
     <nav>
       <ul>
-        <li><a href="#home">Início</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#manifesto">Visão</a></li>
+        <li><a href="#servicos">Disciplinas</a></li>
+        <li><a href="#contato">Iniciar Conversa</a></li>
       </ul>
     </nav>
+    <div class="availability-tag">
+      <div class="pulse-dot"></div>
+      <span>Disponível para Projetos</span>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-tag">Design & Tecnologia</div>
-    <h1>Transformando ideias em <span class="highlight">experiências digitais.</span></h1>
-    <p>Desenvolvimento web, design de interface e soluções sob medida para destacar sua marca com elegância e performance.</p>
-    <button class="btn" onclick="openModal()">Iniciar um Projeto</button>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div>
+      <div class="hero-meta">Estúdio de Design & Engenharia Digital</div>
+      <h1>Desenhamos experiências digitais <em>com intenção e alma.</em></h1>
+      <p class="hero-description">Rejeitamos o genérico e o automático. Construímos marcas e interfaces digitais sofisticadas com arquitetura autoral, iluminação precisa e valor real.</p>
+      
+      <a href="#contato" class="btn-human">
+        Iniciar um Projeto
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.66663 11.3334L11.3333 4.66675M11.3333 4.66675H4.66663M11.3333 4.66675V11.3334" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- CARD DO ATELIER -->
+    <aside class="atelier-card">
+      <h3>Informações do Estúdio</h3>
+      <ul class="atelier-list">
+        <li>Foco <span>Websites & UI/UX</span></li>
+        <li>Localização <span>Brasil // Remoto</span></li>
+        <li>Metodologia <span>Código Proprietário</span></li>
+        <li>Tempo Médio <span>2 a 4 Semanas</span></li>
+      </ul>
+    </aside>
   </section>
 
-  <!-- Seção de Serviços -->
-  <section class="section" id="servicos">
-    <h2 class="section-title">O que <span>fazemos</span></h2>
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">01.</div>
-        <h3>Web Design & UI/UX</h3>
-        <p>Interfaces intuitivas, estéticas e focadas em proporcionar a melhor jornada para o usuário final.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">02.</div>
-        <h3>Desenvolvimento Front-end</h3>
-        <p>Aplicações e sites ultrarrápidos, responsivos e otimizados com os padrões mais modernos do mercado.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">03.</div>
-        <h3>Branding Digital</h3>
-        <p>Construção de identidades visuais fortes e marcantes para consolidar sua presença online.</p>
-      </div>
+  <!-- MANIFESTO -->
+  <section class="section-manifesto" id="manifesto">
+    <p class="manifesto-quote">
+      "Design de verdade não vem de modelos prontos. <mark>Acreditamos que cada empresa merece uma presença digital única</mark>, construída com tipografia refinada, código limpo e iluminação visual marcante."
+    </p>
+  </section>
+
+  <!-- SERVIÇOS / FLUXO CONTÍNUO -->
+  <section class="section-flow" id="servicos">
+    <div class="flow-intro">
+      <div style="font-size: 0.85rem; color: var(--accent-glow); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: var(--glow-light);">Fluxo de Trabalho</div>
+      <h2>Disciplinas em Sequência</h2>
+    </div>
+
+    <div class="flow-container">
+      <article class="flow-step">
+        <div class="flow-meta">
+          <span class="flow-number">01 // DIAGNÓSTICO & MARCA</span>
+        </div>
+        <h3>Estratégia de Marca Digital</h3>
+        <p>Definimos o posicionamento e a linguagem visual que elevam o valor percebido da sua empresa no mercado, garantindo autoridade antes da primeira linha de código.</p>
+      </article>
+
+      <article class="flow-step">
+        <div class="flow-meta">
+          <span class="flow-number">02 // EXPERIÊNCIA VISUAL</span>
+        </div>
+        <h3>Design de Interface (UI/UX)</h3>
+        <p>Projetamos jornadas visuais elegantes, iluminação sutil e navegação fluida para capturar o interesse do visitante e guiá-lo até a conversão.</p>
+      </article>
+
+      <article class="flow-step">
+        <div class="flow-meta">
+          <span class="flow-number">03 // EXECUÇÃO TÉCNICA</span>
+        </div>
+        <h3>Engenharia Front-end</h3>
+        <p>Desenvolvimento artesanal ultrarrápido, otimizado para carregar em milissegundos em qualquer dispositivo, livre de scripts pesados e desnecessários.</p>
+      </article>
     </div>
   </section>
 
-  <!-- Seção de Contato -->
-  <section class="section contact-section" id="contato">
-    <h2 class="section-title">Fale <span>Conosco</span></h2>
-    <div class="contact-cards">
-      <div class="contact-card">
-        <h4>WhatsApp</h4>
-        <p>(xx) xxxxx-xxxx</p>
+  <!-- FORMULÁRIO DE CONTATO -->
+  <section class="section-contact" id="contato">
+    <div class="contact-wrapper">
+      <div class="contact-header">
+        <h2>Vamos criar algo incrível?</h2>
+        <p style="color: var(--text-secondary);">Preencha os campos abaixo e retornaremos em breve.</p>
       </div>
-      <div class="contact-card">
-        <h4>E-mail / Gmail</h4>
-        <p>MZstudio@gmail.com</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- MODAL / FORMULÁRIO "INICIAR PROJETO" -->
-  <div class="modal-overlay" id="projectModal">
-    <div class="modal-card">
-      <span class="close-btn" onclick="closeModal()">&times;</span>
-      <h3>Iniciar Projeto</h3>
-      <p>Preencha os dados abaixo e nossa equipe entrará em contato em breve.</p>
-
-      <form id="projectForm" onsubmit="handleSubmit(event)">
-        <div class="form-group">
-          <label for="nome">Nome Completo</label>
-          <input type="text" id="nome" placeholder="Digite seu nome completo" required />
+      <form class="form-editorial" id="editorialForm" onsubmit="handleSubmit(event)">
+        <div class="field-group">
+          <label for="nome">Qual é o seu nome?</label>
+          <input type="text" id="nome" placeholder="Seu nome ou empresa" required />
         </div>
 
-        <div class="form-group">
-          <label for="telefone">Número de Telefone (WhatsApp)</label>
-          <input type="tel" id="telefone" placeholder="(xx) xxxxx-xxxx" required />
+        <div class="field-group">
+          <label for="contato">Qual o seu e-mail ou WhatsApp?</label>
+          <input type="text" id="contato" placeholder="email@exemplo.com ou (00) 00000-0000" required />
         </div>
 
-        <div class="form-group">
-          <label for="email">E-mail ou Gmail</label>
-          <input type="email" id="email" placeholder="seuemail@exemplo.com" required />
+        <div class="field-group">
+          <label for="mensagem">Conte-nos brevemente sobre sua ideia</label>
+          <textarea id="mensagem" placeholder="Tipo de site, funcionalidades necessárias, prazos..." required></textarea>
         </div>
 
-        <div class="form-group">
-          <label for="pedido">Descreva o que deseja no seu projeto</label>
-          <textarea id="pedido" placeholder="Conte-nos em detalhes sobre sua ideia, tipo de site, funcionalidades necessárias..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn" style="width: 100%;">Enviar Pedido</button>
+        <button type="submit" class="btn-human" style="margin-top: 1rem; width: 100%; justify-content: center;">
+          Enviar Mensagem
+        </button>
       </form>
     </div>
-  </div>
+  </section>
 
-  <!-- POP-UP DE AGRADECIMENTO -->
-  <div class="modal-overlay" id="thankYouModal">
-    <div class="modal-card thank-you-card">
-      <div class="check-icon">&#10003;</div>
-      <h3>Muito Obrigado!</h3>
-      <p>Suas informações foram registradas com sucesso.<br>Nossa equipe da <strong>MZ Studio</strong> entrará em contato o mais breve possível para dar vida ao seu projeto!</p>
-      <button class="btn" onclick="closeThankYouModal()">Fechar</button>
-    </div>
-  </div>
-
-  <!-- Rodapé -->
+  <!-- RODAPÉ -->
   <footer>
-    <p>&copy; 2026 <span>MZ Studio</span>. Todos os direitos reservados.</p>
+    <div>© 2026 MZ Studio. Design & Código Autoral.</div>
+    <div>MZstudio@gmail.com</div>
   </footer>
 
-  <!-- Scripts JavaScript -->
   <script>
-    // Abertura e fechamento do formulário
-    function openModal() {
-      document.getElementById('projectModal').classList.add('active');
-    }
+    const WHATSAPP_NUMBER = "SEUNUMEROWHATSAPP"; // Substitua pelo seu número (ex: "5533912345678")
+    const CONTACT_EMAIL = "MZstudio@gmail.com";
 
-    function closeModal() {
-      document.getElementById('projectModal').classList.remove('active');
-    }
-
-    // Abertura e fechamento do pop-up de agradecimento
-    function openThankYouModal() {
-      document.getElementById('thankYouModal').classList.add('active');
-    }
-
-    function closeThankYouModal() {
-      document.getElementById('thankYouModal').classList.remove('active');
-    }
-
-    // Envio do formulário
     function handleSubmit(e) {
-      e.preventDefault(); // Impede o recarregamento da página
+      e.preventDefault();
       
-      // Fecha o formulário
-      closeModal();
-      
-      // Reseta os campos do formulário
-      document.getElementById('projectForm').reset();
+      const nome = document.getElementById('nome').value.trim();
+      const contato = document.getElementById('contato').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
 
-      // Abre o pop-up de agradecimento
-      openThankYouModal();
-    }
+      const texto = 
+        `Olá, MZ Studio!\n\n` +
+        `Nome: ${nome}\n` +
+        `Contato: ${contato}\n\n` +
+        `Detalhes do Projeto:\n${mensagem}`;
 
-    // Fecha os modais ao clicar fora da caixa do modal
-    window.onclick = function(event) {
-      const projectModal = document.getElementById('projectModal');
-      const thankYouModal = document.getElementById('thankYouModal');
-      
-      if (event.target === projectModal) {
-        closeModal();
+      if (WHATSAPP_NUMBER !== "SEUNUMEROWHATSAPP") {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank');
+      } else {
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Novo Contato — ' + nome)}&body=${encodeURIComponent(texto)}`;
       }
-      if (event.target === thankYouModal) {
-        closeThankYouModal();
-      }
+
+      document.getElementById('editorialForm').reset();
     }
   </script>
-
 </body>
 </html>
